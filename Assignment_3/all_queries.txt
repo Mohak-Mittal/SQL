@@ -1,0 +1,102 @@
+SQL ASSIGNMENT 3: GROUP BY, DATE FUNCTIONS AND OTHER FUNCTIONS (15 QUESTIONS)
+Database: CompanyDB | Table: Employees
+Run 00_Setup/00_setup.sql first.
+
+Q1. Display the total salary of employees department-wise using GROUP BY.
+SELECT Department,
+       SUM(Salary) AS Total_Salary
+FROM Employees
+GROUP BY Department;
+
+Q2. Count the number of employees in each department using GROUP BY and COUNT().
+SELECT Department,
+       COUNT(*) AS Total_Employees
+FROM Employees
+GROUP BY Department;
+
+Q3. Find the average salary of employees in each department using GROUP BY and AVG().
+SELECT Department,
+       AVG(Salary) AS Average_Salary
+FROM Employees
+GROUP BY Department;
+
+Q4. Display department-wise maximum and minimum salaries using MAX() and MIN().
+SELECT Department,
+       MAX(Salary) AS Maximum_Salary,
+       MIN(Salary) AS Minimum_Salary
+FROM Employees
+GROUP BY Department;
+
+Q5. Display all employee records in ascending order of their JoiningDate.
+SELECT *
+FROM Employees
+ORDER BY JoiningDate ASC;
+
+Q6. Display employee records in descending order of Salary.
+SELECT *
+FROM Employees
+ORDER BY Salary DESC;
+
+Q7. Extract the year from the JoiningDate of every employee using YEAR().
+SELECT Emp_Name,
+       JoiningDate,
+       YEAR(JoiningDate) AS Joining_Year
+FROM Employees;
+
+Q8. Extract the month from the JoiningDate using MONTH().
+SELECT Emp_Name,
+       JoiningDate,
+       MONTH(JoiningDate) AS Joining_Month
+FROM Employees;
+
+Q9. Display the current date using CURDATE().
+SELECT CURDATE() AS Today_Date;
+
+Q10. Calculate the number of days each employee has worked in the company using DATEDIFF() and the current date.
+SELECT Emp_Name,
+       JoiningDate,
+       DATEDIFF(CURDATE(), JoiningDate) AS Days_Worked
+FROM Employees;
+
+Q11. Display employee salaries rounded down to the nearest whole number using FLOOR().
+SELECT Emp_Name,
+       Salary,
+       FLOOR(Salary) AS Floor_Salary
+FROM Employees;
+
+-- Extra demo: FLOOR on a column that has decimals (Bonus)
+SELECT Emp_Name,
+       Bonus,
+       FLOOR(Bonus) AS Floor_Bonus
+FROM Employees
+WHERE Bonus IS NOT NULL;
+
+Q12. Display employee salaries rounded up to the nearest whole number using CEIL().
+SELECT Emp_Name,
+       Salary,
+       CEIL(Salary) AS Ceil_Salary
+FROM Employees;
+
+-- Extra demo: CEIL on a column that has decimals (Bonus)
+SELECT Emp_Name,
+       Bonus,
+       CEIL(Bonus) AS Ceil_Bonus
+FROM Employees
+WHERE Bonus IS NOT NULL;
+
+Q13. Display all employees whose Bonus value is NULL using IS NULL.
+SELECT *
+FROM Employees
+WHERE Bonus IS NULL;
+
+Q14. Display all employees whose Bonus value is not NULL using IS NOT NULL.
+SELECT *
+FROM Employees
+WHERE Bonus IS NOT NULL;
+
+Q15. Display department-wise total salary in descending order of total salary using GROUP BY and ORDER BY.
+SELECT Department,
+       SUM(Salary) AS Total_Salary
+FROM Employees
+GROUP BY Department
+ORDER BY Total_Salary DESC;
