@@ -1,0 +1,112 @@
+SQL ASSIGNMENT 2: FUNCTIONS AND CLAUSES (20 QUESTIONS)
+Database: CompanyDB | Table: Employees
+Run 00_Setup/00_setup.sql first.
+
+Q1. Display all employee records in ascending order of Salary using ORDER BY.
+SELECT *
+FROM Employees
+ORDER BY Salary ASC;
+
+Q2. Display all employee records in descending order of Salary.
+SELECT *
+FROM Employees
+ORDER BY Salary DESC;
+
+Q3. Find the total salary of all employees using SUM().
+SELECT SUM(Salary) AS Total_Salary
+FROM Employees;
+
+Q4. Find the minimum salary from the Employees table using MIN().
+SELECT MIN(Salary) AS Minimum_Salary
+FROM Employees;
+
+Q5. Find the maximum salary from the Employees table using MAX().
+SELECT MAX(Salary) AS Maximum_Salary
+FROM Employees;
+
+Q6. Display all employee names in uppercase using UPPER().
+SELECT UPPER(Emp_Name) AS Name_Uppercase
+FROM Employees;
+
+Q7. Display all employee names in lowercase using LOWER().
+SELECT LOWER(Emp_Name) AS Name_Lowercase
+FROM Employees;
+
+Q8. Display only the first 5 employee records using LIMIT.
+SELECT *
+FROM Employees
+LIMIT 5;
+
+Q9. Count the total number of employees using COUNT().
+SELECT COUNT(*) AS Total_Employees
+FROM Employees;
+
+Q10. Display all unique department names using DISTINCT.
+SELECT DISTINCT Department
+FROM Employees;
+
+Q11. Find the length of each employee's name using LENGTH().
+SELECT Emp_Name, LENGTH(Emp_Name) AS Name_Length
+FROM Employees;
+
+Q12. Display employee names and their city together in one column using CONCAT().
+SELECT CONCAT(Emp_Name, ' - ', City) AS Name_And_City
+FROM Employees;
+
+Q13. Replace the word "Delhi" with "New Delhi" in the City column using REPLACE().
+-- SELECT only: shows the replaced value without changing the stored data.
+SELECT Emp_Name,
+       City,
+       REPLACE(City, 'Delhi', 'New Delhi') AS Updated_City
+FROM Employees;
+
+Q14. Remove extra spaces from employee names using TRIM().
+SELECT Emp_Name,
+       TRIM(Emp_Name) AS Trimmed_Name
+FROM Employees;
+
+-- Extra demo: TRIM on text that really has spaces around it
+SELECT CONCAT('[', '   Aarav Sharma   ', ']')       AS Before_TRIM,
+       CONCAT('[', TRIM('   Aarav Sharma   '), ']') AS After_TRIM;
+
+Q15. Display employee salaries rounded to the nearest whole number using ROUND().
+SELECT Emp_Name,
+       Salary,
+       ROUND(Salary) AS Rounded_Salary
+FROM Employees;
+
+-- Extra demo: ROUND on a value that has decimals (salary after a 7.5% hike)
+SELECT Emp_Name,
+       Salary * 1.075         AS Salary_After_Hike,
+       ROUND(Salary * 1.075)  AS Rounded_Salary_After_Hike
+FROM Employees;
+
+Q16. Display EmployeeName as Name and Salary as Monthly_Salary using AS.
+SELECT Emp_Name AS Name,
+       Salary   AS Monthly_Salary
+FROM Employees;
+
+Q17. Display the top 3 highest-paid employees using ORDER BY and LIMIT.
+SELECT *
+FROM Employees
+ORDER BY Salary DESC
+LIMIT 3;
+
+Q18. Find the total number of employees in each department using COUNT() and GROUP BY.
+SELECT Department,
+       COUNT(*) AS Total_Employees
+FROM Employees
+GROUP BY Department;
+
+Q19. Find the total salary paid in each department using SUM() and GROUP BY.
+SELECT Department,
+       SUM(Salary) AS Total_Salary
+FROM Employees
+GROUP BY Department;
+
+Q20. Display the minimum and maximum salary of employees in each department using MIN(), MAX(), and GROUP BY.
+SELECT Department,
+       MIN(Salary) AS Minimum_Salary,
+       MAX(Salary) AS Maximum_Salary
+FROM Employees
+GROUP BY Department;
