@@ -1,0 +1,126 @@
+SQL ASSIGNMENT 4: JOINS (10 QUESTIONS)
+Database: CompanyDB | Tables: Students, Courses
+Run 00_Setup/00_setup.sql first.
+
+Q1. Display student names along with their course names using INNER JOIN.
+SELECT s.StudentName,
+       c.CourseName
+FROM Students s
+INNER JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q2. Display StudentID, StudentName, CourseName, and Fees using INNER JOIN.
+SELECT s.StudentID,
+       s.StudentName,
+       c.CourseName,
+       c.Fees
+FROM Students s
+INNER JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q3. Display all students along with their course names using LEFT JOIN.
+SELECT s.StudentName,
+       c.CourseName
+FROM Students s
+LEFT JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q4. Display all students, including those who have not selected any course, using LEFT JOIN.
+SELECT s.StudentID,
+       s.StudentName,
+       s.City,
+       s.CourseID,
+       c.CourseName,
+       c.Fees
+FROM Students s
+LEFT JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q5. Display all courses along with the student names using RIGHT JOIN.
+SELECT c.CourseName,
+       s.StudentName
+FROM Students s
+RIGHT JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q6. Display all courses, including courses that have no students enrolled, using RIGHT JOIN.
+SELECT c.CourseID,
+       c.CourseName,
+       c.Fees,
+       s.StudentID,
+       s.StudentName
+FROM Students s
+RIGHT JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q7. Find students who have not enrolled in any course using LEFT JOIN and IS NULL.
+-- Students with no matching row in Courses.
+-- Simran has no course at all (NULL), and Neha and Karan picked CourseIDs
+-- (104, 105) that do not exist in Courses, so all three have no match.
+SELECT s.StudentID,
+       s.StudentName,
+       s.City,
+       s.CourseID
+FROM Students s
+LEFT JOIN Courses c
+    ON s.CourseID = c.CourseID
+WHERE c.CourseID IS NULL;
+
+-- Extra demo: only the student who has not selected any course at all
+SELECT s.StudentID,
+       s.StudentName,
+       s.City
+FROM Students s
+LEFT JOIN Courses c
+    ON s.CourseID = c.CourseID
+WHERE s.CourseID IS NULL;
+
+Q8. Find courses that have no students enrolled using RIGHT JOIN and IS NULL.
+SELECT c.CourseID,
+       c.CourseName,
+       c.Fees
+FROM Students s
+RIGHT JOIN Courses c
+    ON s.CourseID = c.CourseID
+WHERE s.StudentID IS NULL;
+
+Q9. Display student names, course names, and fees for all matching records using INNER JOIN.
+SELECT s.StudentName,
+       c.CourseName,
+       c.Fees
+FROM Students s
+INNER JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+Q10. Display all students and all courses, including unmatched records, using LEFT JOIN and RIGHT JOIN. Write separate queries for both.
+-- Query 1: LEFT JOIN, every student (with or without a matching course)
+SELECT s.StudentID,
+       s.StudentName,
+       s.City,
+       c.CourseID,
+       c.CourseName,
+       c.Fees
+FROM Students s
+LEFT JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+-- Query 2: RIGHT JOIN, every course (with or without a matching student)
+SELECT s.StudentID,
+       s.StudentName,
+       s.City,
+       c.CourseID,
+       c.CourseName,
+       c.Fees
+FROM Students s
+RIGHT JOIN Courses c
+    ON s.CourseID = c.CourseID;
+
+-- Extra demo: both together (all students AND all courses in one result).
+-- MySQL has no FULL JOIN, so UNION joins the LEFT and RIGHT results.
+SELECT s.StudentID, s.StudentName, s.City, c.CourseID, c.CourseName, c.Fees
+FROM Students s
+LEFT JOIN Courses c ON s.CourseID = c.CourseID
+UNION
+SELECT s.StudentID, s.StudentName, s.City, c.CourseID, c.CourseName, c.Fees
+FROM Students s
+RIGHT JOIN Courses c ON s.CourseID = c.CourseID;
