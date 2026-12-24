@@ -6,7 +6,7 @@
 
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![SQL](https://img.shields.io/badge/Language-SQL-F29111?style=for-the-badge)
-![Assignments](https://img.shields.io/badge/Assignments-2-success?style=for-the-badge)
+![Assignments](https://img.shields.io/badge/Assignments-3-success?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-blueviolet?style=for-the-badge)
 
 </div>
@@ -25,7 +25,8 @@ I'm learning SQL as part of my data analytics training, and this repo is where I
 |:-:|---|---|:-:|:-:|
 | 1 | [**Assignment_1**: Basic SQL Queries](./Assignment_1) | `SELECT`, `WHERE`, `AND / OR / NOT`, `IN`, `LIKE`, `BETWEEN`, `AS` | 20 | ✅ Done |
 | 2 | [**Assignment_2**: Functions and Clauses](./Assignment_2) | `ORDER BY`, `SUM / MIN / MAX / COUNT`, `DISTINCT`, `LIMIT`, `UPPER / LOWER`, `LENGTH`, `CONCAT`, `REPLACE`, `TRIM`, `ROUND`, `GROUP BY` | 20 | ✅ Done |
-| 3 | Assignment_3 | Coming soon | – | ⏳ Upcoming |
+| 3 | [**Assignment_3**: GROUP BY & Date Functions](./Assignment_3) | `GROUP BY`, `AVG`, `YEAR / MONTH`, `CURDATE`, `DATEDIFF`, `FLOOR / CEIL`, `IS NULL`, `ORDER BY` | 15 | ✅ Done |
+| 4 | Assignment_4 | Coming soon | – | ⏳ Upcoming |
 
 ## 🗂️ Repository Structure
 
@@ -43,16 +44,28 @@ SQL/
 │   ├── run_all.sql                  # Run everything in one go
 │   └── README.md                    # Details of Assignment 1
 │
-└── Assignment_2/                    # Functions and Clauses (20 questions)
-    ├── 00_Setup/                    # Reuses CompanyDB, adds the Email column
-    ├── 01_Section_A_ORDER_BY_AND_AGGREGATES/
-    ├── 02_Section_B_UPPER_LOWER_LIMIT_COUNT_DISTINCT/
-    ├── 03_Section_C_STRING_FUNCTIONS_AND_ROUND/
-    ├── 04_Section_D_ALIAS_TOP_N_GROUP_BY/
+├── Assignment_2/                    # Functions and Clauses (20 questions)
+│   ├── 00_Setup/                    # Reuses CompanyDB, adds the Email column
+│   ├── 01_Section_A_ORDER_BY_AND_AGGREGATES/
+│   ├── 02_Section_B_UPPER_LOWER_LIMIT_COUNT_DISTINCT/
+│   ├── 03_Section_C_STRING_FUNCTIONS_AND_ROUND/
+│   ├── 04_Section_D_ALIAS_TOP_N_GROUP_BY/
+│   ├── Photo/                       # Output screenshots
+│   ├── all_queries.txt              # All 20 queries in one file
+│   ├── run_all.sql                  # Run everything in one go
+│   └── README.md                    # Details of Assignment 2
+│
+└── Assignment_3/                    # GROUP BY, Date Functions and more (15 questions)
+    ├── 00_Setup/                    # Reuses CompanyDB, adds JoiningDate, DateOfBirth, Bonus
+    ├── 01_Section_A_GROUP_BY_AGGREGATES/
+    ├── 02_Section_B_ORDER_BY/
+    ├── 03_Section_C_DATE_FUNCTIONS/
+    ├── 04_Section_D_FLOOR_CEIL_NULL/
+    ├── 05_Section_E_GROUP_BY_ORDER_BY/
     ├── Photo/                       # Output screenshots
-    ├── all_queries.txt              # All 20 queries in one file
+    ├── all_queries.txt              # All 15 queries in one file
     ├── run_all.sql                  # Run everything in one go
-    └── README.md                    # Details of Assignment 2
+    └── README.md                    # Details of Assignment 3
 ```
 
 ## 🚀 How to Run
@@ -62,14 +75,14 @@ SQL/
 ```bash
 # 1. Clone the repo
 git clone https://github.com/Mohak-Mittal/SQL.git
-cd SQL/Assignment_1   # or SQL/Assignment_2
+cd SQL/Assignment_1   # or Assignment_2, Assignment_3
 ```
 
 1. Open MySQL Workbench and connect to your local server.
 2. Open `run_all.sql` from the assignment you want. It sets up the database and runs every query. **Or** open the file in `00_Setup` first and then the section folders one by one.
 3. Check the results against the screenshots in the `Photo` folder.
 
-> 🔗 Both assignments share the same `CompanyDB` database and `Employees` table. Assignment 2 adds an `Email` column and never drops your data.
+> 🔗 Both assignments share the same `CompanyDB` database and `Employees` table. Assignments 2 and 3 add new columns (`Email`, `JoiningDate`, `DateOfBirth`, `Bonus`) and never drop your data.
 
 > 💡 The setup script uses `DROP TABLE IF EXISTS`, so you can re-run it any time for a fresh start.
 
@@ -83,6 +96,7 @@ cd SQL/Assignment_1   # or SQL/Assignment_2
 - Making output readable with column aliases (`AS`)
 - Sorting and limiting results with `ORDER BY` and `LIMIT`
 - Summarising data with `SUM`, `MIN`, `MAX`, `COUNT` and `GROUP BY`
+- Working with dates using `YEAR`, `MONTH`, `CURDATE` and `DATEDIFF`, and handling `NULL` values
 - Cleaning and reshaping text with `UPPER`, `LOWER`, `LENGTH`, `CONCAT`, `REPLACE` and `TRIM`
 
 ## 🛠️ Tech Used
