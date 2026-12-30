@@ -1,0 +1,13 @@
+-- Q9. Alter Table: add an Email column and update email addresses for at least 5 students.
+-- >>> SKIPPED: ALTER TABLE has not been taught yet, so this question is left out. <<<
+--
+-- When it is taught, remove the leading "-- " from the lines below and run them.
+--
+-- USE InstituteDB;
+-- ALTER TABLE Students ADD COLUMN Email VARCHAR(100);
+-- UPDATE Students SET Email = 'amit.sharma@example.com'   WHERE StudentID = 1;
+-- UPDATE Students SET Email = 'rahul.verma@example.com'   WHERE StudentID = 2;
+-- UPDATE Students SET Email = 'neha.gupta@example.com'    WHERE StudentID = 4;
+-- UPDATE Students SET Email = 'rohit.malhotra@example.com' WHERE StudentID = 7;
+-- UPDATE Students SET Email = 'anjali.bansal@example.com' WHERE StudentID = 8;
+-- SELECT StudentID, StudentName, Email FROM Students WHERE Email IS NOT NULL;
