@@ -6,7 +6,7 @@
 
 ![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![SQL](https://img.shields.io/badge/Language-SQL-F29111?style=for-the-badge)
-![Assignments](https://img.shields.io/badge/Assignments-5-success?style=for-the-badge)
+![Assignments](https://img.shields.io/badge/Assignments-7-success?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-blueviolet?style=for-the-badge)
 
 </div>
@@ -28,7 +28,9 @@ I'm learning SQL as part of my data analytics training, and this repo is where I
 | 3 | [**Assignment_3**: GROUP BY & Date Functions](./Assignment_3) | `GROUP BY`, `AVG`, `YEAR / MONTH`, `CURDATE`, `DATEDIFF`, `FLOOR / CEIL`, `IS NULL`, `ORDER BY` | 15 | ✅ Done |
 | 4 | [**Assignment_4**: Joins](./Assignment_4) | `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, `ON`, `IS NULL`, table relationships | 10 | ✅ Done |
 | 5 | [**Assignment_5**: CASE Operators & CTE](./Assignment_5) | `CASE / WHEN / THEN / ELSE / END`, `WITH` (CTE), CTE with `WHERE` and aggregates | 10 | ✅ Done |
-| 6 | Assignment_6 | Coming soon | – | ⏳ Upcoming |
+| 6 | [**Assignment_6**: OVER(), RANK() & Views](./Assignment_6) | `AVG / SUM OVER()`, `PARTITION BY`, `RANK()`, `CREATE VIEW` | 10 | ✅ Done |
+| 7 | [**Assignment_7**: CREATE, INSERT, UPDATE & DELETE](./Assignment_7) | `CREATE DATABASE / TABLE`, `INSERT INTO`, `UPDATE`, `DELETE` (own database: `InstituteDB`) | 9 | ✅ Done |
+| 8 | Assignment_8 | Coming soon | – | ⏳ Upcoming |
 
 ## 🗂️ Repository Structure
 
@@ -81,14 +83,34 @@ SQL/
 │   ├── run_all.sql                  # Run everything in one go
 │   └── README.md                    # Details of Assignment 4
 │
-└── Assignment_5/                    # CASE Operators and CTE (10 questions)
-    ├── 00_Setup/                    # Reuses Employees, makes sure JoiningDate exists
-    ├── 01_Part_A_CASE_STATEMENT/
-    ├── 02_Part_B_CTE/
+├── Assignment_5/                    # CASE Operators and CTE (10 questions)
+│   ├── 00_Setup/                    # Reuses Employees, makes sure JoiningDate exists
+│   ├── 01_Part_A_CASE_STATEMENT/
+│   ├── 02_Part_B_CTE/
+│   ├── Photo/                       # Output screenshots
+│   ├── all_queries.txt              # All 10 queries in one file
+│   ├── run_all.sql                  # Run everything in one go
+│   └── README.md                    # Details of Assignment 5
+│
+├── Assignment_6/                    # OVER(), RANK() and CREATE VIEW (10 questions)
+│   ├── 00_Setup/                    # Reuses Employees (no new columns)
+│   ├── 01_Part_A_OVER_AND_RANK/
+│   ├── 02_Part_B_CREATE_VIEW/
+│   ├── Photo/                       # Output screenshots
+│   ├── all_queries.txt              # All 10 queries in one file
+│   ├── run_all.sql                  # Run everything in one go
+│   └── README.md                    # Details of Assignment 6
+│
+└── Assignment_7/                    # CREATE, INSERT, UPDATE and DELETE (own database)
+    ├── 00_Setup/                    # Optional reset of InstituteDB
+    ├── 01_Section_A_CREATE_DATABASE_AND_TABLE/
+    ├── 02_Section_B_INSERT_AND_SELECT/
+    ├── 03_Section_C_UPDATE/
+    ├── 04_Section_D_DELETE_AND_ALTER/
     ├── Photo/                       # Output screenshots
-    ├── all_queries.txt              # All 10 queries in one file
+    ├── all_queries.txt              # All queries in one file
     ├── run_all.sql                  # Run everything in one go
-    └── README.md                    # Details of Assignment 5
+    └── README.md                    # Details of Assignment 7
 ```
 
 ## 🚀 How to Run
@@ -98,14 +120,14 @@ SQL/
 ```bash
 # 1. Clone the repo
 git clone https://github.com/Mohak-Mittal/SQL.git
-cd SQL/Assignment_1   # or Assignment_2, 3, 4, 5
+cd SQL/Assignment_1   # or Assignment_2 to 7
 ```
 
 1. Open MySQL Workbench and connect to your local server.
 2. Open `run_all.sql` from the assignment you want. It sets up the database and runs every query. **Or** open the file in `00_Setup` first and then the section folders one by one.
 3. Check the results against the screenshots in the `Photo` folder.
 
-> 🔗 Both assignments share the same `CompanyDB` database and `Employees` table. Assignments 2 and 3 add new columns (`Email`, `JoiningDate`, `DateOfBirth`, `Bonus`) and never drop your data. Assignment 4 adds two new tables, `Students` and `Courses`, in the same database. Assignment 5 goes back to `Employees`.
+> 🔗 Assignments 1 to 6 share the same `CompanyDB` database (mostly the `Employees` table). Assignments 2 and 3 add new columns (`Email`, `JoiningDate`, `DateOfBirth`, `Bonus`) and never drop your data. Assignment 4 adds two new tables, `Students` and `Courses`, in the same database. Assignments 5 and 6 go back to `Employees`. Assignment 7 creates its own database, `InstituteDB`, so a non-root MySQL user needs a `GRANT` for it first (see its README).
 
 > 💡 The setup script uses `DROP TABLE IF EXISTS`, so you can re-run it any time for a fresh start.
 
@@ -119,6 +141,8 @@ cd SQL/Assignment_1   # or Assignment_2, 3, 4, 5
 - Making output readable with column aliases (`AS`)
 - Sorting and limiting results with `ORDER BY` and `LIMIT`
 - Summarising data with `SUM`, `MIN`, `MAX`, `COUNT` and `GROUP BY`
+- Creating databases and tables and changing data with `INSERT`, `UPDATE` and `DELETE`
+- Using window functions (`OVER`, `PARTITION BY`, `RANK`) and saving queries as views with `CREATE VIEW`
 - Labelling data with `CASE` and writing readable queries with CTEs (`WITH`)
 - Combining tables with `INNER JOIN`, `LEFT JOIN` and `RIGHT JOIN`, and finding unmatched rows with `IS NULL`
 - Working with dates using `YEAR`, `MONTH`, `CURDATE` and `DATEDIFF`, and handling `NULL` values
