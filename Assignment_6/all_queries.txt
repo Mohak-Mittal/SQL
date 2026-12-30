@@ -1,0 +1,109 @@
+SQL ASSIGNMENT 6: OVER(), RANK() AND CREATE VIEW (10 QUESTIONS)
+Database: CompanyDB | Table: Employees
+Run 00_Setup/00_setup.sql first.
+
+Q1. Display all employee names, departments, and salaries along with the average salary of all employees using AVG() OVER().
+SELECT Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       ROUND(AVG(Salary) OVER(), 2) AS Average_Salary
+FROM Employees;
+
+Q2. Display employee names, departments, and salaries along with the total salary of all employees using SUM() OVER().
+SELECT Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       SUM(Salary) OVER() AS Total_Salary
+FROM Employees;
+
+Q3. Calculate the average salary department-wise using AVG() OVER(PARTITION BY Department).
+SELECT Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       ROUND(AVG(Salary) OVER(PARTITION BY Department), 2) AS Department_Avg_Salary
+FROM Employees
+ORDER BY Department;
+
+Q4. Assign a rank to all employees based on their salary in descending order using RANK() OVER(ORDER BY Salary DESC).
+SELECT Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       RANK() OVER(ORDER BY Salary DESC) AS Salary_Rank
+FROM Employees
+ORDER BY Salary_Rank;
+
+Q5. Assign a separate salary rank to employees within each department using RANK() OVER(PARTITION BY Department ORDER BY Salary DESC).
+SELECT Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       RANK() OVER(PARTITION BY Department ORDER BY Salary DESC) AS Department_Rank
+FROM Employees
+ORDER BY Department, Department_Rank;
+
+Q6. Create a view named EmployeeDetails displaying EmployeeID, EmployeeName, Department, and City.
+CREATE OR REPLACE VIEW EmployeeDetails AS
+SELECT Emp_ID AS EmployeeID,
+       Emp_Name AS EmployeeName,
+       Department,
+       City
+FROM Employees;
+
+-- Retrieve data from the view
+SELECT *
+FROM EmployeeDetails;
+
+Q7. Create a view named HighSalaryEmployees displaying employees whose salary is greater than 50000.
+CREATE OR REPLACE VIEW HighSalaryEmployees AS
+SELECT Emp_ID AS EmployeeID,
+       Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       Age,
+       City
+FROM Employees
+WHERE Salary > 50000;
+
+-- Retrieve data from the view
+SELECT *
+FROM HighSalaryEmployees;
+
+Q8. Create a view named DepartmentEmployees displaying EmployeeName, Department, and Salary for all employees.
+CREATE OR REPLACE VIEW DepartmentEmployees AS
+SELECT Emp_Name AS EmployeeName,
+       Department,
+       Salary
+FROM Employees;
+
+-- Retrieve data from the view
+SELECT *
+FROM DepartmentEmployees;
+
+Q9. Create a view named SeniorEmployees displaying employees whose age is greater than 40.
+-- Note: the oldest employee in the table is 36, so this view is created
+-- correctly but returns 0 rows (the column headings still appear).
+CREATE OR REPLACE VIEW SeniorEmployees AS
+SELECT Emp_ID AS EmployeeID,
+       Emp_Name AS EmployeeName,
+       Department,
+       Salary,
+       Age,
+       City
+FROM Employees
+WHERE Age > 40;
+
+-- Retrieve data from the view
+SELECT *
+FROM SeniorEmployees;
+
+Q10. Create a view named TopSalaryEmployees displaying EmployeeID, EmployeeName, Department, and Salary for employees earning more than 70000.
+CREATE OR REPLACE VIEW TopSalaryEmployees AS
+SELECT Emp_ID AS EmployeeID,
+       Emp_Name AS EmployeeName,
+       Department,
+       Salary
+FROM Employees
+WHERE Salary > 70000;
+
+-- Retrieve data from the view
+SELECT *
+FROM TopSalaryEmployees;
